@@ -3,7 +3,7 @@ name: "CreatorDB"
 sector: "AI Application"
 cohort: "2026"
 summary: "提供創作者資料庫與網紅行銷服務，幫品牌找到合適的合作對象。"
-website: "https://creatordb.app"
+website: ""
 consent: true
 demo_day: null
 updated: "2026-12-22"

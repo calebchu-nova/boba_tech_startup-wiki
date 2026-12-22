@@ -3,7 +3,7 @@ name: "Operon"
 sector: "Industrial AI"
 cohort: "2027"
 summary: "為製造與流程工業打造 AI 工具，處理工程文件與安全法遵工作。"
-website: "https://www.ycombinator.com/companies/operon"
+website: ""
 consent: true
 demo_day: null
 updated: "2026-12-22"
