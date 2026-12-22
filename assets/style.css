@@ -1,0 +1,33 @@
+/* Boba Tech 主視覺：依 bobatech.tw 與官方簡報 */
+:root { --bg:#050810; --ink:#f0f4ff; --muted:#a9b6d3; --blue:#7dbcf5; --cyan:#7dfffc; --deep:#0283c0; --orange:#f5a54a; --card:rgba(20,34,66,.55); --line:rgba(125,188,245,.25); }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); font-family:Inter,-apple-system,"Noto Sans TC","PingFang TC",sans-serif; line-height:1.7;
+  background:radial-gradient(900px 600px at 0% 40%, rgba(46,110,255,.20), transparent 70%),
+             radial-gradient(800px 600px at 100% 75%, rgba(46,142,255,.16), transparent 70%), var(--bg); }
+header, main, footer { max-width:960px; margin:0 auto; padding:24px 20px; }
+header { text-align:center; padding-top:20px; }
+.hero { display:block; width:100%; height:auto; border-radius:16px; margin-bottom:32px; }
+h1 { margin:0; font-family:"Russo One","PingFang TC",sans-serif; font-size:clamp(2.2rem,7vw,3.6rem); letter-spacing:.08em; text-shadow:3px 3px 0 rgba(176,128,70,.7); }
+h1::after { content:""; display:block; width:120px; height:3px; margin:12px auto 0; background:var(--orange); }
+.eyebrow { margin:0; color:var(--orange); letter-spacing:.3em; font-size:.85rem; }
+.lead { font-size:1.05rem; color:var(--muted); margin:12px 0 0; }
+h2 { font-family:"Bebas Neue","PingFang TC",sans-serif; letter-spacing:.06em; }
+main > h2 { font-size:2rem; text-align:center; }
+.about { margin-bottom:40px; }
+.about h2 { margin:24px 0 4px; font-size:1.3rem; color:var(--orange); }
+.about p { margin:0; }
+.filters { display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin:16px 0; color:var(--muted); }
+select { font:inherit; padding:4px 8px; border-radius:6px; background:#0d1730; color:var(--ink); border:1px solid var(--line); }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; align-items:start; }
+article { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+article:hover { border-color:var(--blue); box-shadow:0 0 24px rgba(46,142,255,.3); }
+article h2 { margin:8px 0 0; font-size:1.6rem; }
+.sector { margin:0; font-size:.9rem; color:var(--blue); }
+.tag { display:inline-block; margin:0; color:var(--orange); border:1px solid rgba(245,165,74,.5); border-radius:99px; padding:0 10px; font-size:.75rem; }
+a { color:var(--cyan); }
+article > a { display:inline-block; margin-top:8px; padding:4px 16px; border-radius:6px; text-decoration:none; font-weight:700; color:var(--bg); background:linear-gradient(to right,var(--cyan),var(--deep)); }
+summary { cursor:pointer; color:var(--cyan); margin:8px 0; }
+article h3 { font-size:.95rem; margin:12px 0 4px; color:var(--orange); }
+article ul { padding-left:18px; margin:0; }
+small, footer { color:var(--muted); }
+.cohort { font-family:"Bebas Neue","PingFang TC",sans-serif; font-size:1.6rem; color:var(--blue); margin:28px 0 12px; border-bottom:2px solid var(--orange); }

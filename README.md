@@ -1,2 +1,12 @@
-# boba_tech_startup-wiki
-the wiki for boba tech demo day startups
+# Boba Tech 新創動態
+
+Boba Tech 是亞洲最大的 Z 世代新創論壇。這個網站介紹主辦團隊與合作創投投資的新創，讓想創業的學生、合作創投與贊助者快速認識他們。
+
+## 架構（LLM Wiki）
+`raw/` 公開來源 → `wiki/` AI 整理的內容（網站唯一資料來源） → `scripts/build.py` → 網站
+
+- `AGENTS.md`：給 AI 的專案手冊
+- `scripts/check.py`：欄位、敏感字詞與公開同意檢查
+
+## 之後如何新增內容
+對 AI 說「照 AGENTS.md 新增一個團隊」。AI 會先記錄公開來源、寫團隊頁、記下修改紀錄，再產生網站資料並跑檢查。未同意公開的團隊不會出現在網站上。

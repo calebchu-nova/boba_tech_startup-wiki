@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boba Tech 新創動態</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700&family=Russo+One&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <img class="hero" src="assets/img/hero.jpg" width="1600" height="900" alt="Boba Tech：Asia's largest Gen Z founder summit, 2027 in Taiwan">
+  <p class="eyebrow">Boba Tech</p>
+  <h1>新創動態</h1>
+  <p class="lead" id="lead"></p>
+</header>
+<main>
+  <section class="about" id="about"></section>
+  <h2>團隊</h2>
+  <div class="filters">
+    <label>年份 <select id="cohort"></select></label>
+    <span id="count"></span>
+  </div>
+  <div id="cards"></div>
+</main>
+<footer>最後更新：<span id="updated"></span></footer>
+<script src="data/site.js"></script>
+<script src="data/teams.js"></script>
+<script>
+const teams = window.TEAMS;
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+
+$("cohort").add(new Option("全部", ""));
+for (const c of ["2026", "2027"]) $("cohort").add(new Option(c, c));
+$("cohort").onchange = render;
+
+function render() {
+  const list = teams.filter(t => !$("cohort").value || t.cohort === $("cohort").value);
+  $("count").textContent = list.length + " 個團隊";
+  const cardOf = t => {
+    const card = el("article");
+    card.append(el("h2", t.name), el("p", t.sector.split(" / ").map(s => "#" + s).join(" "), "sector"), el("p", t.summary));
+    if (t.demo_day) card.append(el("p", t.demo_day + " Demo Day", "tag"));
+    const more = el("details");
+    more.append(el("summary", "詳細介紹"), el("p", t.intro));
+    if (t.news.length) {
+      const ul = el("ul");
+      for (const n of t.news) {
+        const li = el("li"), a = el("a", n.title);
+        a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+        li.append(a, el("small", " " + n.date));
+        ul.append(li);
+      }
+      more.append(el("h3", "新聞摘要"), ul);
+    }
+    card.append(more);
+    if (t.website.startsWith("https://")) {
+      const a = el("a", "前往官網 →");
+      a.href = t.website; a.target = "_blank"; a.rel = "noopener";
+      card.append(a);
+    }
+    return card;
+  };
+  const titles = { "2026": "2026 團隊", "2027": "2027 邀請團隊" };
+  $("cards").replaceChildren(...Object.keys(titles).flatMap(c => {
+    const group = list.filter(t => t.cohort === c);
+    if (!group.length) return [];
+    const grid = el("div", "", "cards");
+    grid.append(...group.map(cardOf));
+    return [el("h3", titles[c], "cohort"), grid];
+  }));
+}
+
+const site = window.SITE;
+$("lead").textContent = site.lead;
+$("about").append(el("p", site.intro), ...site.sections.flatMap(s => [el("h2", s.title), el("p", s.text)]));
+const mail = el("a", site.email);
+mail.href = "mailto:" + site.email;
+const contact = el("p", "聯絡信箱：");
+contact.append(mail);
+$("about").append(contact);
+$("updated").textContent = teams.map(t => t.updated).sort().at(-1);
+render();
+</script>
+</body>
+</html>
